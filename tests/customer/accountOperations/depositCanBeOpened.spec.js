@@ -1,5 +1,4 @@
-
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 import { BankHomePage } from '../../../src/pages/BankHomePage.js';
 import { CustomerLoginPage } from '../../../src/pages/customer/CustomerLoginPage.js';
@@ -37,8 +36,14 @@ test('Assert the deposit can be opened', async ({ page }) => {
   // Navega até as transações
   await accountPage.clickTransactionsButton();
 
-  // Aguarda a atualização da lista de transações
-  await page.waitForTimeout(2000);
+  // Reabre as transações até a lista exibir o depósito
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Back' }).click();
+    await accountPage.clickTransactionsButton();
+    await expect(
+      page.locator('table tbody tr').filter({ hasText: depositAmount }).first()
+    ).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 15000 });
 
   // Valida o cabeçalho
   await transactionsPage.assertHeaderIsVisible();
