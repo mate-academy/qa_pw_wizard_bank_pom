@@ -4,6 +4,12 @@ Projeto de automação de testes E2E desenvolvido com **Playwright, JavaScript e
 
 O trabalho envolveu análise das funcionalidades, definição de cenários, implementação de testes automatizados, investigação de falhas na execução e validação dos resultados obtidos.
 
+> Projeto prático do curso de QA Engineer da Mate academy, a partir de um repositório base com os testes da área Customer. Implementei os testes da área Manager e ajustei os de Customer.
+
+> **Resumo:** automação E2E com Playwright, JavaScript e Page Object Model para o Wizard Bank. 13 testes (8 implementados na área Manager e 5 de referência da área Customer, ajustados), com 100% de aprovação em 43,7 s no Chromium.
+
+---
+
 ## 1. Contexto do produto
 
 O **Wizard Bank** é uma aplicação web de simulação bancária que permite interações entre dois perfis: clientes e gerentes bancários.
@@ -76,17 +82,20 @@ Essa organização permite centralizar seletores e interações, reduzir duplica
 
 A escolha dos seletores considerou a identificação dos elementos e a estabilidade das interações.
 
-Foram utilizadas estratégias como:
+Foram utilizadas estratégias de localização como:
 
 - `getByRole()`: localizar elementos por sua função semântica, como botões e linhas de tabelas.
 - `locator()`: acessar elementos por seletores CSS quando necessário, como campos identificados por atributos específicos.
-- `selectOption()`: selecionar opções de campos HTML do tipo select.
 
-Um exemplo ocorreu no login do Customer. Durante a execução, identifiquei que o campo `#userSelect` estava disponível antes de suas opções serem carregadas.
+Após localizar o campo, utilizei `selectOption()` para selecionar opções em campos HTML do tipo select.
+
+Um exemplo ocorreu no login do Customer. Durante a execução, identifiquei que o campo #userSelect estava disponível antes de suas opções serem carregadas.
 
 Para evitar uma seleção prematura, incluí uma espera explícita pela primeira opção de cliente e realizei a seleção pelo valor interno da opção.
 
 Essa decisão tornou a interação compatível com o carregamento assíncrono da aplicação.
+
+Outro caso de sincronização ocorreu no histórico de transações. Em vez de uma espera fixa, utilizei `expect(...).toPass()`, que reabre a tela de transações e repete a verificação até o registro do depósito aparecer.
 
 ### Assertions e validação dos resultados
 
@@ -135,7 +144,9 @@ Analisei o conteúdo da página e as linhas da tabela. Também identifiquei que 
 
 **Ajuste realizado:**
 
-Ajustei a localização das transações para identificar o registro correspondente ao valor depositado e considerei o tempo necessário para a atualização da lista após a navegação.
+Ajustei a localização das transações para identificar o registro correspondente ao valor depositado. Substituí a espera fixa de 2 segundos por uma verificação com `expect(...).toPass()`, que reabre a tela de transações e confere se o registro aparece, repetindo até o limite de tempo.
+
+Observação: a espera fixa não eliminava a instabilidade. Em execuções repetidas, o teste falhou de forma intermitente (cerca de 2 em 5), provavelmente porque a lista às vezes abria sem o registro recém-criado. Após a mudança, o teste passou em 10 execuções consecutivas e a suíte completa passou com 13 testes aprovados.
 
 ### Diferenciação entre falha da aplicação e falha da automação
 
@@ -166,7 +177,7 @@ A execução completa da suíte apresentou os seguintes resultados:
 | Testes reprovados | 0 |
 | Taxa de aprovação | 100% |
 | Navegador | Chromium |
-| Tempo total | 46,5 segundos |
+| Tempo total | 43,7 segundos |
 
 Durante o desenvolvimento e a execução da automação, foram identificadas falhas relacionadas à sincronização dos elementos e à atualização das informações apresentadas pela aplicação.
 
