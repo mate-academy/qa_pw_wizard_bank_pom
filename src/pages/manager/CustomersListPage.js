@@ -34,6 +34,10 @@ export class CustomersListPage {
     await expect(this.lastRowAccountCell).toHaveText('');
   }
 
+  async assertAccountNumberNotEmpty() {
+    await expect(this.lastRowAccountCell).not.toBeEmpty();
+  }
+
   getCustomerRow(firstName, lastName) {
     return this.page
       .getByRole('row')

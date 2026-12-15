@@ -1,7 +1,27 @@
 import { test } from '@playwright/test';
 import { faker } from '@faker-js/faker';
+import { AddCustomerPage } from '../../../src/pages/manager/AddCustomerPage';
+import { OpenAccountPage } from '../../../src/pages/manager/OpenAccountPage';
+import { CustomersListPage } from '../../../src/pages/manager/CustomersListPage';
+
+let firstName;
+let lastName;
+let addCustomerPage;
 
 test.beforeEach(async ({ page }) => {
+  addCustomerPage = new AddCustomerPage(page);
+  
+  await addCustomerPage.open()
+  
+  firstName = faker.person.firstName();
+  await addCustomerPage.fillFirstNameField(firstName);
+  lastName = faker.person.lastName();
+  await addCustomerPage.fillLastNameField(lastName);
+  const postCode = faker.location.zipCode();
+  await addCustomerPage.fillPostCodeField(postCode);
+  
+  await addCustomerPage.clickAddCustomerButton();
+  await addCustomerPage.reload();
   /* 
   Pre-conditons:
   1. Open Add Customer page
@@ -14,6 +34,16 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Assert manager can add new customer', async ({ page }) => {
+  const openAccountPage = new OpenAccountPage(page);
+  const customersListPage = new CustomersListPage(page);
+  
+  await addCustomerPage.clickOpenAccountButton();
+  await openAccountPage.selectCustomer(firstName, lastName);
+  await openAccountPage.selectCurrency('Dollar');
+  await openAccountPage.clickProcessButton();
+  await openAccountPage.reload();
+  await openAccountPage.clickCustomersButton();
+  await customersListPage.assertAccountNumberNotEmpty();
   /* 
   Test:
   1. Click [Open Account].
