@@ -14,6 +14,10 @@ export class CustomersListPage {
     await this.page.goto('/angularJs-protractor/BankingProject/#/manager/list');
   }
 
+  async reload() {
+    await this.page.reload();
+  }
+
   async assertLastCustomerFirstName(text) {
     await expect(this.lastRowFirstNameCell).toContainText(text);
   }
@@ -29,4 +33,22 @@ export class CustomersListPage {
   async assertNoAccountNumberInLastRow() {
     await expect(this.lastRowAccountCell).toHaveText('');
   }
+
+  getCustomerRow(firstName, lastName) {
+    return this.page
+      .getByRole('row')
+      .filter({ hasText: firstName })
+      .filter({ hasText: lastName });
+  }
+
+  async clickDeleteButton(firstName, lastName) {
+    await this.getCustomerRow(firstName, lastName)
+      .getByRole('button', { name: 'Delete' })
+      .click();
+  }
+
+  async assertCustomerRowNotPresent(firstName, lastName) {
+    await expect(this.getCustomerRow(firstName, lastName)).toHaveCount(0);
+  }
+
 }
