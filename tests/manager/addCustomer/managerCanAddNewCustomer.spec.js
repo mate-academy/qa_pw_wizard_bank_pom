@@ -1,7 +1,30 @@
 import { test } from '@playwright/test';
 import { faker } from '@faker-js/faker';
+import { AddCustomerPage } from '../../../src/pages/manager/AddCustomerPage';
+import { CustomersListPage } from '../../../src/pages/manager/CustomersListPage';
 
 test('Assert manager can add new customer', async ({ page }) => {
+  const addCustomerPage = new AddCustomerPage(page);
+  const customersListPage = new CustomersListPage(page);
+
+  await addCustomerPage.open();
+
+  const firstName = faker.person.firstName();
+  await addCustomerPage.fillFirstNameField(firstName);
+  const lastName = faker.person.lastName();
+  await addCustomerPage.fillLastNameField(lastName);
+  const postCode = faker.location.zipCode();
+  await addCustomerPage.fillPostCodeField(postCode);
+
+  await addCustomerPage.clickAddCustomerButton();
+  await addCustomerPage.reload();
+  await addCustomerPage.clickCustomersButton();
+
+  await customersListPage.assertLastCustomerFirstName(firstName);
+  await customersListPage.assertLastCustomerLastName(lastName);
+  await customersListPage.assertLastCustomerPostCode(postCode);
+  await customersListPage.assertNoAccountNumberInLastRow();
+
   /* 
   Test:
   1. Open add customer page by link
