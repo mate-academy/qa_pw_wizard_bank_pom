@@ -20,9 +20,9 @@ export class OpenAccountPage {
   }
 
   async selectCustomer(firstName, lastName) {
-    const fullName = `${firstName} ${lastName}`;
-    await this.customerDropDown.selectOption(fullName);
-  }
+  const fullName = `${firstName} ${lastName}`;
+  await this.customerDropDown.selectOption({ label: fullName });
+}
 
   async selectCurrency(currencyName) {
     await this.currencyDropDown.selectOption(currencyName);
