@@ -10,6 +10,9 @@ export class TransactionsPage {
     this.firstRow = page.getByRole('row').nth(1);
     this.firstRowAmountCell = this.firstRow.getByRole('cell').nth(1);
     this.firstRowTypeCell = this.firstRow.getByRole('cell').nth(2);
+    this.lastRow = page.getByRole('row').last();
+    this.lastRowAmountCell = this.lastRow.getByRole('cell').nth(1);
+    this.lastRowTypeCell = this.lastRow.getByRole('cell').nth(2);
   }
 
   async open() {
@@ -19,12 +22,27 @@ export class TransactionsPage {
     await this.page.reload();
   }
 
+  async reloadUntilFirstRowIsVisible() {
+    await expect(async () => {
+      await this.page.reload();
+      await expect(this.firstRow).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 15000 });
+  }
+
   async assertFirstRowAmountContainsText(amount) {
     await expect(this.firstRowAmountCell).toContainText(amount);
   }
 
   async assertFirstRowTypeContainsText(type) {
     await expect(this.firstRowTypeCell).toContainText(type);
+  }
+
+  async assertLastRowAmountContainsText(amount) {
+    await expect(this.lastRowAmountCell).toContainText(amount);
+  }
+
+  async assertLastRowTypeContainsText(type) {
+    await expect(this.lastRowTypeCell).toContainText(type);
   }
 
   async assertFirstRowIsHidden() {

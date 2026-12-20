@@ -16,6 +16,8 @@ export class CustomerAccountPage {
     });
     this.withdrawlButton = page.getByRole('button', { name: 'Withdraw' });
     this.amountInputField = page.getByPlaceholder('amount');
+    this.depositAmountLabel = page.getByText('Amount to be Deposited');
+    this.withdrawAmountLabel = page.getByText('Amount to be Withdrawn');
     this.depositFormButton = page.getByRole('form').getByRole('button', {
       name: 'Deposit',
     });
@@ -26,6 +28,7 @@ export class CustomerAccountPage {
     this.withdrawNoBalanceErrorMessage = page.getByText(
       'Transaction Failed. You can not withdraw amount more than the balance.',
     );
+    this.withdrawSuccessfulMessage = page.getByText('Transaction successful');
     this.logoutButton = page.getByRole('button', { name: 'Logout' });
   }
 
@@ -44,6 +47,7 @@ export class CustomerAccountPage {
 
   async clickDepositButton() {
     await this.depositButton.click();
+    await expect(this.depositAmountLabel).toBeVisible();
   }
 
   async clickTransactionsButton() {
@@ -52,6 +56,7 @@ export class CustomerAccountPage {
 
   async clickWithdrawlButton() {
     await this.withdrawlButton.click();
+    await expect(this.withdrawAmountLabel).toBeVisible();
   }
 
   async fillAmountInputField(amount) {
@@ -72,6 +77,10 @@ export class CustomerAccountPage {
 
   async assertDepositSuccessfulMessageIsVisible() {
     await expect(this.depositSuccessfulMessage).toBeVisible();
+  }
+
+  async assertWithdrawSuccessfulMessageIsVisible() {
+    await expect(this.withdrawSuccessfulMessage).toBeVisible();
   }
 
   async assertWithdrawNoBalanceErrorMessageIsVisible() {

@@ -5,10 +5,12 @@ export class CustomerLoginPage {
     this.page = page;
     this.customerDropDown = page.getByTestId('userSelect');
     this.loginButton = page.getByRole('button', { name: 'Login' });
+    this.yourNameLabel = page.getByText('Your Name :');
   }
 
   async open() {
     await this.page.goto('/angularJs-protractor/BankingProject/#/customer');
+    await expect(this.yourNameLabel).toBeVisible();
   }
 
   async waitForOpened() {
@@ -18,7 +20,11 @@ export class CustomerLoginPage {
   }
 
   async selectCustomer(customerName) {
-    await this.customerDropDown.selectOption(customerName);
+    await expect(
+      this.customerDropDown.getByRole('option', { name: customerName }),
+    ).toBeAttached();
+    await this.customerDropDown.selectOption({ label: customerName });
+    await expect(this.loginButton).toBeVisible();
   }
 
   async clickLoginButton() {
