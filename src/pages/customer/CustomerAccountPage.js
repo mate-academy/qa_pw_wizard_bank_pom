@@ -72,6 +72,10 @@ export class CustomerAccountPage {
     await this.logoutButton.click();
   }
 
+  async assertLogoutButtonIsHidden() {
+    await expect(this.logoutButton).toBeHidden();
+  }
+
   async assertWithdrawFormIsVisible() {
     await expect(this.withdrawFormLabel).toBeVisible();
   }
