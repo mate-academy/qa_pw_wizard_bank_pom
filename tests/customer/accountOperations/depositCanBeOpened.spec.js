@@ -33,9 +33,10 @@ test('Assert the deposit can be opened', async ({ page }) => {
   await accountPage.fillAmountInputField(amount);
   await accountPage.clickDepositFormButton();
   await accountPage.assertDepositSuccessfulMessageIsVisible();
+  await accountPage.assertAccountLineContainsText(`Balance : ${amount}`);
   await accountPage.clickTransactionsButton();
   await transactionsPage.assertHeaderIsVisible();
-  await transactionsPage.reload();
+  await transactionsPage.reloadUntilTransactionsAreVisible();
   await transactionsPage.assertFirstRowAmountContainsText(amount);
   await transactionsPage.assertFirstRowTypeContainsText('Credit');
 });
