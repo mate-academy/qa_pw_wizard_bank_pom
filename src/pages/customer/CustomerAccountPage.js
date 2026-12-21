@@ -17,11 +17,11 @@ export class CustomerAccountPage {
     this.withdrawlButton = page.getByRole('button', { name: 'Withdraw' });
     this.amountInputField = page.getByPlaceholder('amount');
     this.withdrawFormLabel = page.getByText('Amount to be Withdrawn');
-    this.depositFormButton = page.getByRole('form').getByRole('button', {
+    this.depositFormButton = page.locator('form').getByRole('button', {
       name: 'Deposit',
     });
     this.depositSuccessfulMessage = page.getByText('Deposit Successful');
-    this.withdrawlFormButton = page.getByRole('form').getByRole('button', {
+    this.withdrawlFormButton = page.locator('form').getByRole('button', {
       name: 'Withdraw',
     });
     this.withdrawSuccessfulMessage = page.getByText('Transaction successful');
