@@ -56,6 +56,6 @@ test('Assert manager can add new customer', async ({ page }) => {
   await addCustomerPages.reloadPage();
 
   await addCustomerPages.clickbuttonCustomers();
-  await addCustomerPages.assertAccountNumberNotEmpty();
+  await addCustomerPages.assertAccountNumberForCustomer();
 });
  

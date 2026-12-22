@@ -13,8 +13,9 @@ export class CustomersListPage {
     await this.page.goto('/angularJs-protractor/BankingProject/#/manager/list');
   }
 
-  async deleteCustomer(){
-    await this.deleteCustomerButton.click();
+  async deleteCustomer(customerName) {
+    const customerRow = this.page.locator('tbody tr', { hasText: customerName });
+    await customerRow.getByRole('button', { name: 'Delete' }).click();
   }
 
   async reloadPage() {

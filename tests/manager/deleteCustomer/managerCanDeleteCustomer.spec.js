@@ -42,7 +42,7 @@ test('Assert manager can delete customer', async ({ page }) => {
   */
   await customersListPage.open();
   
-  await customersListPage.deleteCustomer();
+  await customersListPage.deleteCustomer(firstName);
 
   await customersListPage.notContainTextNewCustomer(firstName);
   await customersListPage.notContainTextNewCustomer(lastName);

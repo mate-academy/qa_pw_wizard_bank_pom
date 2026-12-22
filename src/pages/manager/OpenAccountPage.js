@@ -44,8 +44,16 @@ export class AddCustomerPages {
   async clickbuttonCustomers(){
     await this.buttonCustomers.click()
   } 
-  async assertAccountNumberNotEmpty() {
-    await expect(this.lastCustomerAccountNumber).not.toBeEmpty();
+  getCustomerRow(customerName) {
+    return this.page.locator('tbody tr', { hasText: customerName });
+  }
+
+  getCustomerAccountNumber(customerName) {
+    return this.getCustomerRow(customerName).locator('td').nth(3);
+  }
+
+  async assertAccountNumberForCustomer(customerName) {
+    await expect(this.getCustomerAccountNumber(customerName)).not.toBeEmpty();
   }
 
 }
