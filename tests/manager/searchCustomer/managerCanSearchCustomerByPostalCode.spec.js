@@ -1,11 +1,16 @@
 import { test } from '@playwright/test';
 import { faker } from '@faker-js/faker';
+import { AddCustomerPage } from '../../../src/pages/manager/AddCustomerPage';
+import { CustomersListPage } from '../../../src/pages/manager/CustomersListPage';
 
+let addCustomerPage, customersListPage;
 let firstName;
 let lastName;
 let postalCode;
 
 test.beforeEach(async ({ page }) => {
+  addCustomerPage = new AddCustomerPage(page);  
+  customersListPage = new CustomersListPage(page);  
   /* 
   Pre-conditons:
   1. Open Add Customer page.
@@ -17,6 +22,14 @@ test.beforeEach(async ({ page }) => {
   firstName = faker.person.firstName();
   lastName = faker.person.lastName();
   postalCode = faker.location.zipCode();
+
+  await addCustomerPage.open();
+
+  await addCustomerPage.fillFirstName(firstName);
+  await addCustomerPage.fillLastName(lastName);
+  await addCustomerPage.fillPostCode(postalCode);
+  
+  await addCustomerPage.clickbuttonAddCustomer();
 });
 
 test('Assert manager can search customer by Postal Code', async ({ page }) => {
@@ -27,4 +40,9 @@ test('Assert manager can search customer by Postal Code', async ({ page }) => {
   3. Assert customer row is present in the table. 
   4. Assert no other rows is present in the table.
   */
+  await customersListPage.open();
+  await customersListPage.fillsearch(postalCode);
+  await customersListPage.assertCustomerRowPresent(postalCode);
+  await customersListPage.assertOnlyOneRowPresent();
 });
+ 
