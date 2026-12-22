@@ -41,8 +41,8 @@ test('Assert manager can search customer by Postal Code', async ({ page }) => {
   4. Assert no other rows is present in the table.
   */
   await customersListPage.open();
-  await customersListPage.fillsearch(firstName);
-  await customersListPage.assertCustomerRowPresent(firstName);
+  await customersListPage.fillsearch(postalCode);
+  await customersListPage.assertCustomerRowPresent(postalCode);
   await customersListPage.assertOnlyOneRowPresent();
 });
  

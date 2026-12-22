@@ -1,4 +1,3 @@
-import { th } from '@faker-js/faker';
 import { expect } from '@playwright/test';
 
 export class AddCustomerPage {
@@ -9,7 +8,8 @@ export class AddCustomerPage {
     this.postCode = page.getByPlaceholder("Post Code");
     this.buttonAddCustomer = page.getByRole('form').getByRole('button', { name: 'Add Customer' });
     this.buttonCustomer = page.getByRole('button', { name: 'Customers' });
-    this.newCustomer = page.locator(".ng-scope").last();
+    this.lastCustomerRow = page.locator('tbody tr').last();
+    this.lastCustomerAccountNumber = this.lastCustomerRow.locator('td').nth(3);
   }
 
   async open() {
@@ -30,14 +30,16 @@ export class AddCustomerPage {
     await this.buttonAddCustomer.click();
   }
   async reloadPage() {
-    this.page.reload();
+    await this.page.reload();
   }
   async clickbuttonCustomer(){
     await this.buttonCustomer.click();
   }
   async containTextnewCustomer(text) {
-    await expect(this.newCustomer).toContainText(text);
+    await expect(this.lastCustomerRow).toContainText(text);
   }
-
+  async assertAccountNumberIsEmpty() {
+    await expect(this.lastCustomerAccountNumber).toBeEmpty();
+  }
   
 }

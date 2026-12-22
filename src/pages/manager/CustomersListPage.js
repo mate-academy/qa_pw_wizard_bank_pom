@@ -18,7 +18,7 @@ export class CustomersListPage {
   }
 
   async reloadPage() {
-    this.page.reload();
+    await this.page.reload();
   }
 
   async notContainTextNewCustomer(text) {

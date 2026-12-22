@@ -46,5 +46,5 @@ test('Assert manager can add new customer', async ({ page }) => {
   await addCustomerPage.containTextnewCustomer(firstName);
   await addCustomerPage.containTextnewCustomer(lastName);
   await addCustomerPage.containTextnewCustomer(postCode);
-  await addCustomerPage.containTextnewCustomer("");
+  await addCustomerPage.assertAccountNumberIsEmpty();
 });
