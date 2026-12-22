@@ -1,6 +1,9 @@
 import { test } from '@playwright/test';
+import { BankManagerMainPage } from '../../../src/pages/manager/BankManagerMainPage';
+
 
 test('Assert manager can Login', async ({ page }) => {
+  const bankManager = new BankManagerMainPage(page);
   /* 
   Test:
   1. Open Wizard bank home page 
@@ -10,4 +13,12 @@ test('Assert manager can Login', async ({ page }) => {
   4. Assert button [Open Account] is visible
   5. Assert button [Customers] is visible
   */
+  await bankManager.open();
+
+  await bankManager.clickLogin();
+
+  await bankManager.visiblebuttonCustomers();
+  await bankManager.visiblebuttonAddCustomers();
+  await bankManager.visiblebuttonOpenAccount();
+
 });
