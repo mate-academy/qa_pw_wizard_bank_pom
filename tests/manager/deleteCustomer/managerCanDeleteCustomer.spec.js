@@ -1,5 +1,11 @@
 import { test } from '@playwright/test';
-import { faker } from '@faker-js/faker';
+import { AddCustomerPage } from '../../../src/pages/manager/AddCustomerPage';
+import { CustomersListPage } from '../../../src/pages/manager/CustomersListPage';
+import { generateCustomer } from '../../../src/testData';
+
+let firstName;
+let lastName;
+let postalCode;
 
 test.beforeEach(async ({ page }) => {
   /* 
@@ -10,6 +16,17 @@ test.beforeEach(async ({ page }) => {
   4. Fill the Postal Code.
   5. Click [Add Customer].
   */
+
+  ({
+    firstName,
+    lastName,
+    postCode: postalCode,
+  } = generateCustomer());
+
+  const addCustomerPage = new AddCustomerPage(page);
+
+  await addCustomerPage.open();
+  await addCustomerPage.addCustomer(firstName, lastName, postalCode);
 });
 
 test('Assert manager can delete customer', async ({ page }) => {
@@ -21,4 +38,13 @@ test('Assert manager can delete customer', async ({ page }) => {
   4. Reload the page.
   5. Assert customer row is not present in the table. 
   */
+
+  const customersPage = new CustomersListPage(page);
+
+  await customersPage.open();
+  await customersPage.assertCustomerRowIsVisible(firstName, lastName);
+  await customersPage.clickDeleteButtonFor(firstName, lastName);
+  await customersPage.assertCustomerRowIsNotPresent(firstName, lastName);
+  await customersPage.reload();
+  await customersPage.assertCustomerRowIsNotPresent(firstName, lastName);
 });

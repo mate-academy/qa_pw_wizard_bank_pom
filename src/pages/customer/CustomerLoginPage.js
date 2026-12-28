@@ -25,6 +25,14 @@ export class CustomerLoginPage {
     await this.loginButton.click();
   }
 
+  async assertLoginButtonIsHidden() {
+    await expect(this.loginButton).toBeHidden();
+  }
+
+  async assertLoginButtonIsVisible() {
+    await expect(this.loginButton).toBeVisible();
+  }
+
   async assertSelectCustomerDropdownIsVisible() {
     await expect(this.customerDropDown).toBeVisible();
   }

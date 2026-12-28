@@ -1,5 +1,8 @@
 import { test } from '@playwright/test';
-import { faker } from '@faker-js/faker';
+import { AddCustomerPage } from '../../../src/pages/manager/AddCustomerPage';
+import { BankManagerMainPage } from '../../../src/pages/manager/BankManagerMainPage';
+import { CustomersListPage } from '../../../src/pages/manager/CustomersListPage';
+import { generateCustomer } from '../../../src/testData';
 
 test('Assert manager can add new customer', async ({ page }) => {
   /* 
@@ -26,4 +29,18 @@ test('Assert manager can add new customer', async ({ page }) => {
   2. Do not rely on the customer row id for the steps 8-11. 
     Use the ".last()" locator to get the last row.
   */
+
+  const addCustomerPage = new AddCustomerPage(page);
+  const mainPage = new BankManagerMainPage(page);
+  const customersPage = new CustomersListPage(page);
+  const { firstName, lastName, postCode } = generateCustomer();
+
+  await addCustomerPage.open();
+  await addCustomerPage.addCustomer(firstName, lastName, postCode);
+  await addCustomerPage.reload();
+  await mainPage.clickCustomersButton();
+  await customersPage.assertLastRowFirstName(firstName);
+  await customersPage.assertLastRowLastName(lastName);
+  await customersPage.assertLastRowPostCode(postCode);
+  await customersPage.assertLastRowHasNoAccountNumber();
 });
